@@ -1,7 +1,6 @@
 "use client";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { useTypewriter } from "@/hooks/useTypewriter";
 //import Image from "next/image";
 
 const ASCII_PORTRAIT = `                                            #@@@#@@@@@#@@@@@@@#
@@ -38,54 +37,33 @@ const ASCII_PORTRAIT = `                                            #@@@#@@@@@#@
 export function Hero() {
   const revealRef = useScrollReveal();
 
-  const { displayText } = useTypewriter({
-    words: ["Adi Ezakiel"],
-    typeSpeed: 100,
-    loop: false, // type once, keep displayed
-  });
+
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center pt-32 pb-12 px-6 overflow-hidden bg-[#020617]"
+      className="relative min-h-screen flex items-center justify-center pt-32 pb-12 px-6 overflow-hidden bg-[#020b18]"
     >
-      {/* Background Ambience */}
-      <div
-        className="absolute inset-0 z-0 opacity-40"
-        style={{
-          background:
-            "linear-gradient(135deg, #010510 0%, #020a1f 20%, #06102e 35%, #1a1040 55%, #3d2060 75%, #7d4b7a 100%)",
-        }}
-      />
-
-      {/* Subtle Accent Glows */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-[10%] right-[10%] w-[30%] h-[30%] bg-violet-600/5 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[10%] left-[5%] w-[30%] h-[30%] bg-blue-600/5 blur-[120px] rounded-full" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.15] mix-blend-overlay" />
-      </div>
+      {/* Single soft accent — replaces the multi-stop gradient, dual glows and noise */}
+      <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.12),transparent_60%)]" />
 
       <div className="container mx-auto max-w-6xl z-10">
-        <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           {/* TEXT CONTENT */}
           <div
             ref={revealRef}
             className="reveal flex-[1.4] text-center lg:text-left space-y-6"
           >
             <div className="space-y-4">
+              <p className="text-violet-400 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
+                Full-Stack &amp; AI Engineer · Singapore · Open to roles
+              </p>
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-[1.1] tracking-tighter">
                 Hi, I&apos;m <br />
                 <span className="inline-flex items-center whitespace-nowrap">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-100 drop-shadow-[0_2px_15px_rgba(167,139,250,0.3)]">
-                    {displayText}
+                  <span className="text-white">
+                    Adi Ezakiel
                   </span>
-                  {/* Cursor — always visible while typing, blinks after done */}
-                  <span
-                    className="inline-block w-[2px] md:w-[3px] h-[0.75em]
-                                   bg-white ml-1 md:ml-2
-                                   animate-cursor-blink
-                                   shadow-[0_0_10px_rgba(167,139,250,0.8)]"
-                  />
                 </span>
               </h1>
 
@@ -106,7 +84,7 @@ export function Hero() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 pt-4">
               <a
                 href="#projects"
-                className="group w-full sm:w-auto px-8 py-4 bg-white text-black hover:bg-violet-100 rounded-full font-bold transition-all hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2"
+                className="group w-full sm:w-auto px-8 py-4 bg-white text-black hover:bg-gray-200 rounded-full font-bold transition-all hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2"
               >
                 View Projects
                 <svg
@@ -128,6 +106,7 @@ export function Hero() {
                 <a
                   href="mailto:adi.ezakiel@gmail.com"
                   className="text-gray-500 hover:text-white transition-colors"
+                  aria-label="Email Adi Ezakiel"
                 >
                   <svg
                     className="w-6 h-6"
@@ -144,10 +123,11 @@ export function Hero() {
                   </svg>
                 </a>
                 <a
-                  href="https://github.com/adi-ezakiel"
+                  href="https://github.com/adiezakiel01"
                   target="_blank"
                   className="text-gray-500 hover:text-white transition-colors"
                   rel="noreferrer"
+                  aria-label="GitHub profile"
                 >
                   <svg
                     className="w-6 h-6"
@@ -203,7 +183,7 @@ export function Hero() {
             <div className="absolute inset-0 bg-violet-500/10 blur-[120px] rounded-full scale-150" />
 
             <pre
-              aria-label="ASCII portrait"
+              aria-hidden="true"
               className="relative z-10 select-none pointer-events-none animate-hologram-pulse lg:scale-125 origin-center"
               style={{
                 fontFamily: '"Courier New", Courier, monospace',
@@ -245,18 +225,6 @@ export function Hero() {
 
       {/* CSS FOR THE ANIMATION */}
       <style jsx>{`
-        @keyframes blink {
-          0%,
-          100% {
-            opacity: 1;
-          }
-          50% {
-            opacity: 0;
-          }
-        }
-        .animate-cursor-blink {
-          animation: blink 1.2s step-end infinite;
-        }
         @keyframes hologram {
           0%,
           100% {

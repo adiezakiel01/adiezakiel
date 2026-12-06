@@ -24,7 +24,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <footer className="py-8 px-6 border-t border-white/5 text-center">
-          <p className="text-gray-600 text-xs">
+          <p className="text-gray-400 text-xs">
             © 2026 Adi Ezakiel · Built with Next.js 14, TypeScript & Tailwind
             CSS
           </p>

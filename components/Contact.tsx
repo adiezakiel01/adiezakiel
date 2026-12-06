@@ -60,14 +60,9 @@ export function Contact() {
           <p className="text-violet-400 text-xs font-semibold tracking-widest uppercase mb-2">
             Contact
           </p>
-          <h2 className="text-3xl font-bold text-white mb-4">
+          <h2 className="text-3xl font-bold text-white mb-10">
             Let&apos;s work together
           </h2>
-          <p className="text-gray-400 text-sm max-w-md mx-auto mb-10">
-            {/*I&apos;m actively looking for full-stack and AI engineering roles at
-            startups. If you&apos;re building something interesting, I&apos;d
-            love to hear about it.*/}
-          </p>
         </div>
 
         <div
@@ -82,8 +77,8 @@ export function Contact() {
               className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm
                             font-medium transition-all hover:-translate-y-0.5 ${
                               link.primary
-                                ? "bg-violet-600 hover:bg-violet-500 text-white shadow-lg shadow-violet-900/50"
-                                : "border border-white/20 hover:border-violet-400 text-white hover:bg-white/5"
+                                ? "bg-white hover:bg-gray-200 text-black"
+                                : "border border-white/20 hover:border-white/60 text-white hover:bg-white/5"
                             }`}
             >
               {link.icon}
