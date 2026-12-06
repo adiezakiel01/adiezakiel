@@ -27,7 +27,7 @@ export function Education() {
   const refs = [eduRef1, eduRef2];
 
   return (
-    <section id="education" className="py-24 px-6 bg-[#0a0820]">
+    <section id="education" className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
         <div ref={headingRef} className="reveal">
           <p className="text-violet-400 text-xs font-semibold tracking-widest uppercase mb-2">
@@ -67,7 +67,7 @@ export function Education() {
                   <p className="text-violet-300 text-sm mb-2">
                     {item.institution}
                   </p>
-                  <p className="text-gray-500 text-xs leading-relaxed">
+                  <p className="text-gray-400 text-xs leading-relaxed">
                     {item.description}
                   </p>
                 </div>

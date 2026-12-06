@@ -106,7 +106,7 @@ export function Projects() {
   }, []);
 
   return (
-    <section id="projects" className="py-24 px-6 bg-[#0A0820]">
+    <section id="projects" className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
         {/* Header - Synchronized with About section */}
         <div ref={headingRef} className="reveal mb-12">
@@ -134,28 +134,37 @@ export function Projects() {
                              transition-all duration-500 group overflow-hidden snap-start bg-violet-500/[0.02]"
                 >
                   {/* Screenshot preview */}
-                  <div className="relative h-48 overflow-hidden bg-gray-900/50">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-gray-900/50">
                     {project.preview}
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                      {project.demo && (
-                        <a
-                          href={project.demo}
-                          target="_blank"
-                          className="px-4 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-xl text-xs font-semibold transition-all"
-                        >
-                          Visit
-                        </a>
-                      )}
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          className="px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-xl text-xs font-semibold transition-all border border-white/10"
-                        >
-                          Code
-                        </a>
-                      )}
-                    </div>
+                    {(project.demo || project.github) && (
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 flex items-center justify-end gap-2">
+                        {project.demo && (
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            className="px-4 py-2 bg-white hover:bg-gray-200 text-black rounded-xl text-xs font-semibold transition-all"
+                          >
+                            Visit
+                          </a>
+                        )}
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            className="px-4 py-2 bg-[#0a0a14] hover:bg-[#17152e] text-white rounded-xl text-xs font-semibold transition-all border border-white/20"
+                          >
+                            Code
+                          </a>
+                        )}
+                      </div>
+                    )}
+                    {!(project.demo || project.github) && (
+                      <div className="absolute inset-x-0 bottom-0 p-3 flex justify-end">
+                        <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider border border-white/20 bg-[#0a0a14] text-gray-300">
+                          Private client work
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Card content - Typography Synced */}
