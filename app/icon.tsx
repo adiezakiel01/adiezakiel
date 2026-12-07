@@ -9,7 +9,7 @@ export default function Icon() {
       style={{
         width: 32,
         height: 32,
-        background: "linear-gradient(135deg, #0f0a2e 0%, #4a2d5e 100%)",
+        background: "linear-gradient(135deg, #0f0f14 0%, #3f3f46 100%)",
         borderRadius: 8,
         display: "flex",
         alignItems: "center",

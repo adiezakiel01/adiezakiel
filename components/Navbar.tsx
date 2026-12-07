@@ -33,7 +33,7 @@ export function Navbar() {
           href="#hero"
           className="text-sm font-semibold text-white tracking-wide"
         >
-          AE<span className="text-violet-400">.</span>
+          AE<span className="text-gray-400">.</span>
         </a>
 
         <div className="hidden sm:flex items-center gap-8">

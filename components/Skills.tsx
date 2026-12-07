@@ -237,7 +237,7 @@ const skills: Skill[] = [
 ];
 
 const categoryColors: Record<string, string> = {
-  Backend: "text-violet-400",
+  Backend: "text-gray-300",
   Frontend: "text-blue-400",
   AI: "text-emerald-400",
   Data: "text-amber-400",
@@ -252,7 +252,7 @@ export function Skills() {
     <section id="skills" className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
         <div ref={headingRef} className="reveal">
-          <p className="text-violet-400 text-xs font-semibold tracking-widest uppercase mb-2">
+          <p className="text-gray-400 text-xs font-semibold tracking-widest uppercase mb-2">
             Skills
           </p>
           <h2 className="text-3xl font-bold text-white mb-10">
@@ -267,7 +267,7 @@ export function Skills() {
                 key={skill.name}
                 className="flex flex-col items-center p-3 rounded-xl
                            bg-white/5 border border-white/10
-                           hover:border-violet-500/40 hover:bg-white/8
+                           hover:border-white/40 hover:bg-white/8
                            transition-all duration-200 cursor-default"
               >
                 <div className="mb-2">{skill.svg}</div>

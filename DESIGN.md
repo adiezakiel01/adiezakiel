@@ -2,33 +2,31 @@
 
 ## Colors
 
-- Background: `#020b18` (dark blue-black)
-- Text: `text-gray-100` (light gray)
-- Footer text: `text-gray-600`
-- Border: `border-white/5`
-- Hero gradient: `#010510` to `#020a1f` to `#06102e` to `#1a1040` to `#3d2060` to `#7d4b7a`
-- Accent glows: `violet-600/5` and `blue-600/5`
-- Scrollbar track: `#0a0a14`
-- Scrollbar thumb: `#4a2d5e`
+- Page background: `#020b18` (dark blue-black) on `<body>`, the hero, the navbar band, and the scrollbar track
+- Primary text: `text-gray-100`; muted text: `text-gray-400`
+- Borders: `border-white/5` (navbar/footer), `border-white/10` (cards)
+- Card surfaces: `bg-white/[0.02]` to `bg-white/[0.03]`
+- Hero accent: a single radial gradient, `radial-gradient(ellipse_at_top, rgba(255,255,255,0.06), transparent 60%)`
+- Scrollbar: track `#020b18`, thumb `#3f3f46`, width 6px
+- Primary CTA: `bg-white text-black hover:bg-gray-200`; secondary: neutral `border-white/20` outline
+- Semantic colors only where they carry meaning: emerald (open to roles / completed), blue, amber, rose (skill categories). The rest of the UI is monochrome.
 
-## Fonts
+## Typography
 
-- Font family: `Inter` from Next.js font loader
+- Font family: `Inter` via `next/font/google`
 - Subsets: `latin`
-- Body background class: `antialiased`
+- Body: `text-gray-100 antialiased`
 
-## Spacing Scale
+## Spacing & Layout
 
-- Footer padding: `py-8 px-6`
-- Hero padding: `pt-32 pb-12 px-6`
-- Section spacing: inferred from component order (no explicit gap tokens in globals.css)
+- Hero: `min-h-screen pt-32 pb-12 px-6`, inner `max-w-6xl`
+- Content sections: `py-24` (`About` uses `py-32`), `px-6`, inner `max-w-4xl`
+- Navbar: fixed, `max-w-5xl`, transparent until `scrollY > 60` or the mobile menu is open
 
 ## Key UI Patterns
 
-- Dark theme with gradient background
-- Scroll-reveal animation for hero elements
-- Typewriter effect for name display
-- Subtle noise overlay via `grainy-gradients.vercel.app/noise.svg`
-- Fixed navbar with smooth scroll behavior
-- Minimal scrollbar styling
-- Footer with copyright and tech stack mention
+- Dark monochrome theme with no gradients or glows
+- Scroll-reveal (`.reveal`) is gated behind `@media (scripting: enabled)`; `prefers-reduced-motion` and print show content immediately
+- Hero: static SSR name, role eyebrow, and an `aria-hidden` ASCII portrait with a slow hologram pulse. The portrait sits above the name on mobile and in the right column from `lg`
+- Projects: horizontal snap-scroll cards (`aspect-[16/10]` covers), persistent bottom actions, a white progress trace, and a "Private client work" badge for projects without public links
+- Fixed navbar with a `sm:hidden` hamburger menu and smooth scrolling
