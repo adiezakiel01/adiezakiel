@@ -24,7 +24,7 @@ const projects: Project[] = [
     description:
       "A personal full-stack tool designed for tracking and analysing pour-over coffee brews. Logs parameters like grind size and water temperature, featuring a local AI assistant to suggest adjustments for the next cup.",
     tags: ["FastAPI", "Next.js 14", "TypeScript", "LangChain", "Ollama"],
-    tagColor: "bg-violet-900/50 text-violet-300 border-violet-700/30",
+    tagColor: "bg-white/5 text-gray-300 border-white/10",
     github: "https://github.com/adiezakiel01/coffee",
     demo: "https://coffee-navy-pi.vercel.app/",
     preview: (
@@ -42,7 +42,7 @@ const projects: Project[] = [
     description:
       "Full-stack AI analytics for e-commerce. Features a real-time dashboard and an AI chat assistant that converts natural language to SQL queries using a local LLM.",
     tags: ["FastAPI", "PostgreSQL", "Prophet", "Docker"],
-    tagColor: "bg-violet-900/50 text-violet-300 border-violet-700/30",
+    tagColor: "bg-white/5 text-gray-300 border-white/10",
     github: "https://github.com/adiezakiel01/ecommerce",
     preview: (
       <Image
@@ -59,7 +59,7 @@ const projects: Project[] = [
     description:
       "A comprehensive BI dashboard built as a university capstone project. Features interactive data visualisations, user authentication, and real-time analytics deployed on AWS.",
     tags: ["Django", "MySQL", "AWS RDS", "AWS S3"],
-    tagColor: "bg-gray-800 text-gray-300 border-gray-700",
+    tagColor: "bg-white/5 text-gray-300 border-white/10",
     preview: (
       <Image
         src="/images/iora_dashboard.png"
@@ -110,7 +110,7 @@ export function Projects() {
       <div className="max-w-4xl mx-auto">
         {/* Header - Synchronized with About section */}
         <div ref={headingRef} className="reveal mb-12">
-          <p className="text-violet-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-3 opacity-90">
+          <p className="text-gray-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-3 opacity-90">
             Portfolio
           </p>
           <h2 className="text-3xl font-bold text-white tracking-tight">
@@ -130,8 +130,8 @@ export function Projects() {
               return (
                 <div
                   key={project.title}
-                  className="flex-shrink-0 w-[300px] sm:w-[380px] rounded-2xl border border-violet-500/[0.08] 
-                             transition-all duration-500 group overflow-hidden snap-start bg-violet-500/[0.02]"
+                  className="flex-shrink-0 w-[300px] sm:w-[380px] rounded-2xl border border-white/[0.08] 
+                             transition-all duration-500 group overflow-hidden snap-start bg-white/[0.02]"
                 >
                   {/* Screenshot preview */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-gray-900/50">
@@ -180,7 +180,7 @@ export function Projects() {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-white mb-3 group-hover:text-violet-300 transition-colors tracking-tight">
+                    <h3 className="text-lg font-bold text-white mb-3 group-hover:text-white transition-colors tracking-tight">
                       {project.title}
                     </h3>
 
@@ -208,7 +208,7 @@ export function Projects() {
           <div className="mt-2 max-w-[200px] mx-auto">
             <div className="relative w-full h-[1px] bg-white/5 rounded-full overflow-hidden">
               <div
-                className="absolute top-0 left-0 h-full bg-gradient-to-r from-violet-600/50 via-violet-400 to-violet-600/50 shadow-[0_0_10px_rgba(139,92,246,0.4)] transition-all duration-300 ease-out"
+                className="absolute top-0 left-0 h-full bg-gradient-to-r from-white/20 via-white/80 to-white/20 transition-all duration-300 ease-out"
                 style={{ width: `${scrollProgress}%` }}
               />
             </div>

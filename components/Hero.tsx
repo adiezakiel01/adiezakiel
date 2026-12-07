@@ -45,7 +45,7 @@ export function Hero() {
       className="relative min-h-screen flex items-center justify-center pt-32 pb-12 px-6 overflow-hidden bg-[#020b18]"
     >
       {/* Single soft accent — replaces the multi-stop gradient, dual glows and noise */}
-      <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.12),transparent_60%)]" />
+      <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_60%)]" />
 
       <div className="container mx-auto max-w-6xl z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
@@ -55,7 +55,7 @@ export function Hero() {
             className="reveal flex-[1.4] text-center lg:text-left space-y-6"
           >
             <div className="space-y-4">
-              <p className="text-violet-400 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
+              <p className="text-gray-400 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
                 Full-Stack &amp; AI Engineer · Singapore · Open to roles
               </p>
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-[1.1] tracking-tighter">
@@ -159,7 +159,7 @@ export function Hero() {
           {/* IMAGE CONTENT */}
           {/*<div className="relative flex-1 flex justify-center lg:justify-end">
             <div className="relative w-64 h-64 md:w-[420px] md:h-[500px]">
-              <div className="absolute inset-0 bg-indigo-500/10 blur-[100px] rounded-full" />
+              <div className="absolute inset-0 bg-white/10 blur-[100px] rounded-full" />
               <div className="relative w-full h-full">
                 <Image
                   src="/images/profile.jpg"
@@ -178,9 +178,9 @@ export function Hero() {
             </div>
           </div>*/}
           {/* ── Right — ASCII portrait ───────────────────── */}
-          <div className="flex items-center justify-center order-1 lg:order-2 relative w-full lg:w-1/2 mt-4 lg:mt-0 overflow-visible">
+          <div className="flex items-center justify-center order-first lg:order-2 relative w-full lg:w-1/2 mt-4 lg:mt-0 overflow-visible">
             {/* Larger Background Glow to match the bigger ASCII */}
-            <div className="absolute inset-0 bg-violet-500/10 blur-[120px] rounded-full scale-150" />
+            <div className="absolute inset-0 bg-white/[0.06] blur-[120px] rounded-full scale-150" />
 
             <pre
               aria-hidden="true"
@@ -200,11 +200,11 @@ export function Hero() {
                 letterSpacing: "0.2px",
 
                 fontWeight: "900",
-                color: "#c4b5fd",
+                color: "#d1d5db",
 
                 textShadow: `
-        0 0 5px rgba(167, 139, 250, 0.4),
-        0 0 15px rgba(167, 139, 250, 0.1)
+        0 0 5px rgba(255, 255, 255, 0.25),
+        0 0 15px rgba(255, 255, 255, 0.08)
       `,
 
                 whiteSpace: "pre",

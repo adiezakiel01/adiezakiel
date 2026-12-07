@@ -57,7 +57,7 @@ export function Contact() {
     <section id="contact" className="py-24 px-6">
       <div className="max-w-4xl mx-auto text-center">
         <div ref={headingRef} className="reveal">
-          <p className="text-violet-400 text-xs font-semibold tracking-widest uppercase mb-2">
+          <p className="text-gray-400 text-xs font-semibold tracking-widest uppercase mb-2">
             Contact
           </p>
           <h2 className="text-3xl font-bold text-white mb-10">
