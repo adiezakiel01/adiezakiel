@@ -19,12 +19,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.className} bg-[#020b18] text-gray-100 antialiased`}
+        className={`${inter.className} bg-canvas text-sand-100 antialiased`}
       >
         <Navbar />
         {children}
-        <footer className="py-8 px-6 border-t border-white/5 text-center">
-          <p className="text-gray-400 text-xs">
+        <footer className="py-8 px-6 border-t border-hairline text-center">
+          <p className="text-muted text-xs">
             © 2026 Adi Ezakiel · Built with Next.js 14, TypeScript & Tailwind
             CSS
           </p>

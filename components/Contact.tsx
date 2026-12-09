@@ -57,10 +57,10 @@ export function Contact() {
     <section id="contact" className="py-24 px-6">
       <div className="max-w-4xl mx-auto text-center">
         <div ref={headingRef} className="reveal">
-          <p className="text-gray-400 text-xs font-semibold tracking-widest uppercase mb-2">
+          <p className="text-muted text-xs font-semibold tracking-widest uppercase mb-2">
             Contact
           </p>
-          <h2 className="text-3xl font-bold text-white mb-10">
+          <h2 className="text-3xl font-bold text-sand-100 mb-10">
             Let&apos;s work together
           </h2>
         </div>
@@ -74,11 +74,12 @@ export function Contact() {
               key={link.label}
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={link.href.startsWith("http") ? "noreferrer" : undefined}
               className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm
                             font-medium transition-all hover:-translate-y-0.5 ${
                               link.primary
-                                ? "bg-white hover:bg-gray-200 text-black"
-                                : "border border-white/20 hover:border-white/60 text-white hover:bg-white/5"
+                                ? "bg-sand-100 hover:bg-[#f5eee0] text-canvas"
+                                : "border border-hairline-strong hover:border-sand-100/50 text-sand-100 hover:bg-hover"
                             }`}
             >
               {link.icon}
