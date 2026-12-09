@@ -9,14 +9,14 @@ export default function Icon() {
       style={{
         width: 32,
         height: 32,
-        background: "linear-gradient(135deg, #0f0f14 0%, #3f3f46 100%)",
+        background: "linear-gradient(135deg, #171512 0%, #393429 100%)",
         borderRadius: 8,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         fontSize: 13,
         fontWeight: 700,
-        color: "white",
+        color: "#ece3d2",
         fontFamily: "sans-serif",
         letterSpacing: "-0.5px",
       }}

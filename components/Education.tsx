@@ -30,10 +30,10 @@ export function Education() {
     <section id="education" className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
         <div ref={headingRef} className="reveal">
-          <p className="text-gray-400 text-xs font-semibold tracking-widest uppercase mb-2">
+          <p className="text-muted text-xs font-semibold tracking-widest uppercase mb-2">
             Education
           </p>
-          <h2 className="text-3xl font-bold text-white mb-10">Background</h2>
+          <h2 className="text-3xl font-bold text-sand-100 mb-10">Background</h2>
         </div>
 
         <div className="space-y-4">
@@ -41,15 +41,11 @@ export function Education() {
             <div
               key={item.degree}
               ref={refs[index]}
-              className="reveal rounded-2xl border border-white/10 p-6"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(13,13,26,0.95) 0%, rgba(22,22,34,0.95) 100%)",
-              }}
+              className="reveal rounded-2xl border border-hairline bg-surface-1 p-6"
             >
               <div className="flex items-start gap-4">
                 <div
-                  className="w-16 h-16 rounded-xl bg-white/5 border border-white/10
+                  className="w-16 h-16 rounded-xl bg-surface-2 border border-hairline
                                 overflow-hidden flex-shrink-0 flex items-center justify-center"
                 >
                   <Image
@@ -61,13 +57,13 @@ export function Education() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-white font-semibold mb-0.5">
+                  <h3 className="text-sand-100 font-semibold mb-0.5">
                     {item.degree}
                   </h3>
-                  <p className="text-gray-300 text-sm mb-2">
+                  <p className="text-sand-300 text-sm mb-2">
                     {item.institution}
                   </p>
-                  <p className="text-gray-400 text-xs leading-relaxed">
+                  <p className="text-muted text-xs leading-relaxed">
                     {item.description}
                   </p>
                 </div>

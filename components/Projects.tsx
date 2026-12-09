@@ -24,7 +24,7 @@ const projects: Project[] = [
     description:
       "A personal full-stack tool designed for tracking and analysing pour-over coffee brews. Logs parameters like grind size and water temperature, featuring a local AI assistant to suggest adjustments for the next cup.",
     tags: ["FastAPI", "Next.js 14", "TypeScript", "LangChain", "Ollama"],
-    tagColor: "bg-white/5 text-gray-300 border-white/10",
+    tagColor: "bg-surface-2 text-sand-300 border-hairline",
     github: "https://github.com/adiezakiel01/coffee",
     demo: "https://coffee-navy-pi.vercel.app/",
     preview: (
@@ -42,7 +42,7 @@ const projects: Project[] = [
     description:
       "Full-stack AI analytics for e-commerce. Features a real-time dashboard and an AI chat assistant that converts natural language to SQL queries using a local LLM.",
     tags: ["FastAPI", "PostgreSQL", "Prophet", "Docker"],
-    tagColor: "bg-white/5 text-gray-300 border-white/10",
+    tagColor: "bg-surface-2 text-sand-300 border-hairline",
     github: "https://github.com/adiezakiel01/ecommerce",
     preview: (
       <Image
@@ -59,7 +59,7 @@ const projects: Project[] = [
     description:
       "A comprehensive BI dashboard built as a university capstone project. Features interactive data visualisations, user authentication, and real-time analytics deployed on AWS.",
     tags: ["Django", "MySQL", "AWS RDS", "AWS S3"],
-    tagColor: "bg-white/5 text-gray-300 border-white/10",
+    tagColor: "bg-surface-2 text-sand-300 border-hairline",
     preview: (
       <Image
         src="/images/iora_dashboard.png"
@@ -73,13 +73,13 @@ const projects: Project[] = [
 
 const statusConfig = {
   completed: {
-    dot: "bg-green-400",
-    text: "text-green-400",
+    dot: "bg-sage",
+    text: "text-sage",
     label: "Completed",
   },
   "in-progress": {
-    dot: "bg-amber-400 animate-pulse",
-    text: "text-amber-400",
+    dot: "bg-ochre animate-pulse motion-reduce:animate-none",
+    text: "text-ochre",
     label: "In progress",
   },
 };
@@ -110,10 +110,10 @@ export function Projects() {
       <div className="max-w-4xl mx-auto">
         {/* Header - Synchronized with About section */}
         <div ref={headingRef} className="reveal mb-12">
-          <p className="text-gray-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-3 opacity-90">
+          <p className="text-muted text-[10px] font-bold tracking-[0.2em] uppercase mb-3 opacity-90">
             Portfolio
           </p>
-          <h2 className="text-3xl font-bold text-white tracking-tight">
+          <h2 className="text-3xl font-bold text-sand-100 tracking-tight">
             What I&apos;ve built
           </h2>
         </div>
@@ -130,19 +130,20 @@ export function Projects() {
               return (
                 <div
                   key={project.title}
-                  className="flex-shrink-0 w-[300px] sm:w-[380px] rounded-2xl border border-white/[0.08] 
-                             transition-all duration-500 group overflow-hidden snap-start bg-white/[0.02]"
+                  className="flex-shrink-0 w-[300px] sm:w-[380px] rounded-2xl border border-hairline 
+                             transition-all duration-500 group overflow-hidden snap-start bg-surface-1"
                 >
                   {/* Screenshot preview */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-gray-900/50">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
                     {project.preview}
                     {(project.demo || project.github) && (
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 flex items-center justify-end gap-2">
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas/85 via-canvas/40 to-transparent p-3 flex items-center justify-end gap-2">
                         {project.demo && (
                           <a
                             href={project.demo}
                             target="_blank"
-                            className="px-4 py-2 bg-white hover:bg-gray-200 text-black rounded-xl text-xs font-semibold transition-all"
+                            rel="noreferrer"
+                            className="px-4 py-2.5 min-h-[40px] bg-[#4166f2] hover:bg-[#3355e6] text-white rounded-xl text-xs font-semibold ring-1 ring-inset ring-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ece3d2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171512] transition-colors"
                           >
                             Visit
                           </a>
@@ -151,7 +152,8 @@ export function Projects() {
                           <a
                             href={project.github}
                             target="_blank"
-                            className="px-4 py-2 bg-[#0a0a14] hover:bg-[#17152e] text-white rounded-xl text-xs font-semibold transition-all border border-white/20"
+                            rel="noreferrer"
+                            className="px-4 py-2.5 min-h-[40px] bg-surface-2 hover:bg-hover text-sand-100 rounded-xl text-xs font-semibold transition-all border border-hairline-strong"
                           >
                             Code
                           </a>
@@ -160,7 +162,7 @@ export function Projects() {
                     )}
                     {!(project.demo || project.github) && (
                       <div className="absolute inset-x-0 bottom-0 p-3 flex justify-end">
-                        <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider border border-white/20 bg-[#0a0a14] text-gray-300">
+                        <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider border border-hairline-strong bg-surface-2 text-sand-300">
                           Private client work
                         </span>
                       </div>
@@ -180,11 +182,11 @@ export function Projects() {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-white mb-3 group-hover:text-white transition-colors tracking-tight">
+                    <h3 className="text-lg font-bold text-sand-100 mb-3 group-hover:text-sand-100 transition-colors tracking-tight">
                       {project.title}
                     </h3>
 
-                    <p className="text-gray-400 text-[14px] leading-relaxed mb-6 opacity-80">
+                    <p className="text-muted text-[14px] leading-relaxed mb-6 opacity-80">
                       {project.description}
                     </p>
 
@@ -206,15 +208,15 @@ export function Projects() {
 
           {/* Simplified Progress Bar - No percentages, just the trace */}
           <div className="mt-2 max-w-[200px] mx-auto">
-            <div className="relative w-full h-[1px] bg-white/5 rounded-full overflow-hidden">
+            <div className="relative w-full h-[1px] bg-hairline rounded-full overflow-hidden">
               <div
-                className="absolute top-0 left-0 h-full bg-gradient-to-r from-white/20 via-white/80 to-white/20 transition-all duration-300 ease-out"
+                className="absolute top-0 left-0 h-full bg-gradient-to-r from-sand-100/15 via-sand-100/70 to-sand-100/15 transition-all duration-300 ease-out"
                 style={{ width: `${scrollProgress}%` }}
               />
             </div>
 
             {/* Minimalist Hint */}
-            <p className="text-center mt-3 text-[9px] uppercase tracking-[0.3em] text-gray-500 font-bold">
+            <p className="text-center mt-3 text-[11px] uppercase tracking-[0.3em] text-muted font-bold">
               {scrollProgress > 95 ? "End of Projects" : "Swipe to View"}
             </p>
           </div>
