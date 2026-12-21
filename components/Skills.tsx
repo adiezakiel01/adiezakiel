@@ -1,6 +1,5 @@
 "use client";
-
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useState } from "react";
 
 interface Skill {
   name: string;
@@ -237,41 +236,72 @@ const skills: Skill[] = [
 ];
 
 const categoryColors: Record<string, string> = {
-  Backend: "text-subtle",
-  Frontend: "text-subtle",
-  AI: "text-subtle",
-  Data: "text-subtle",
-  DevOps: "text-subtle",
+  Backend: "text-accent",
+  Frontend: "text-accent",
+  AI: "text-accent",
+  Data: "text-accent",
+  DevOps: "text-accent",
 };
 
 export function Skills() {
-  const headingRef = useScrollReveal();
-  const gridRef = useScrollReveal(100);
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const uniqueCategories = Array.from(new Set(skills.map((s) => s.category)));
+  const filtered = skills.filter(
+    (s) => activeCategory === "All" || s.category === activeCategory,
+  );
 
   return (
     <section id="skills" className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
-        <div ref={headingRef} className="reveal">
+        <div role="group" aria-label="Filter skills">
           <p className="text-muted text-xs font-semibold tracking-widest uppercase mb-2">
             Skills
           </p>
-          <h2 className="text-3xl font-bold text-sand-100 mb-10">
+          <h2 className="text-3xl font-bold text-ink-100 mb-10">
             What I work with
           </h2>
+          <div className="flex flex-wrap gap-2 mt-6">
+            <button
+              onClick={() => setActiveCategory("All")}
+              aria-pressed={activeCategory === "All"}
+              className={`px-3 py-1 text-xs rounded border border-hairline-strong
+                           transition-colors ${activeCategory === "All" ? "bg-accent text-on-accent border-accent" : "text-muted hover:bg-hover"}`}
+            >
+              All
+            </button>
+            {uniqueCategories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                aria-pressed={activeCategory === category}
+                className={`px-3 py-1 text-xs rounded border border-hairline-strong
+                           transition-colors ${activeCategory === category ? "bg-accent text-on-accent border-accent" : "text-muted hover:bg-hover"}`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div ref={gridRef} className="reveal">
-          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 gap-3">
-            {skills.map((skill) => (
+        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 gap-3 mt-6">
+          {filtered.length === 0 ? (
+            <p className="col-span-full text-muted text-sm text-center">
+              No skills found in this category.
+            </p>
+          ) : (
+            filtered.map((skill) => (
               <div
                 key={skill.name}
                 className="flex flex-col items-center p-3 rounded-xl
                            bg-surface-1 border border-hairline
                            hover:border-hairline-strong hover:bg-hover
+                           hover:scale-[1.02]
                            transition-all duration-200 cursor-default"
               >
-                <div className="mb-2">{skill.svg}</div>
-                <span className="text-xs font-medium text-sand-100 text-center leading-tight">
+                <div className="mb-2 hover:ring-2 hover:ring-accent hover:ring-offset-2 rounded-lg">
+                  {skill.svg}
+                </div>
+                <span className="text-xs font-medium text-ink-100 text-center leading-tight">
                   {skill.name}
                 </span>
                 <span
@@ -280,8 +310,8 @@ export function Skills() {
                   {skill.category}
                 </span>
               </div>
-            ))}
-          </div>
+            ))
+          )}
         </div>
       </div>
     </section>

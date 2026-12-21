@@ -1,6 +1,7 @@
 "use client";
 
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import type { CSSProperties } from "react";
+
 //import Image from "next/image";
 
 const ASCII_PORTRAIT = `                                            #@@@#@@@@@#@@@@@@@#
@@ -35,7 +36,6 @@ const ASCII_PORTRAIT = `                                            #@@@#@@@@@#@
         #%S:.+..::.:.::..?@@@@#@@@#..+........+;+++++#%...      .?%`;
 
 export function Hero() {
-  const revealRef = useScrollReveal();
 
   return (
     <section
@@ -43,32 +43,34 @@ export function Hero() {
       className="relative min-h-screen flex items-center justify-center pt-32 pb-12 px-6 overflow-hidden bg-canvas"
     >
       {/* Single soft accent — replaces the multi-stop gradient, dual glows and noise */}
-      <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(236,227,210,0.06),transparent_60%)]" />
+      <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,var(--hero-glow),transparent_60%)]" />
+
+      <div aria-hidden="true" className="dither-fade absolute inset-0 z-[1] pointer-events-none" />
+      <div aria-hidden="true" className="grain absolute inset-0 z-[1] pointer-events-none" />
 
       <div className="container mx-auto max-w-6xl z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           {/* TEXT CONTENT */}
           <div
-            ref={revealRef}
-            className="reveal flex-[1.4] text-center lg:text-left space-y-6"
+            className="flex-[1.4] text-center lg:text-left space-y-6"
           >
             <div className="space-y-4">
-              <p className="text-muted text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
+              <p className="text-muted text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase hero-enter" style={{ "--enter-delay": "0ms" } as CSSProperties}>
                 IT Graduate · Network, Support &amp; Data · Singapore
               </p>
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-sand-100 leading-[1.1] tracking-tighter">
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-ink-100 leading-[1.1] tracking-tighter hero-enter" style={{ "--enter-delay": "80ms" } as CSSProperties}>
                 Hi, I&apos;m <br />
                 <span className="inline-flex items-center whitespace-nowrap">
-                  <span className="text-sand-100">Adi Ezakiel</span>
+                  <span className="text-ink-100">Adi Ezakiel</span>
                 </span>
               </h1>
 
-              <p className="text-xl md:text-3xl font-medium text-sand-300 leading-tight tracking-tight">
+              <p className="text-xl md:text-3xl font-medium text-ink-300 leading-tight tracking-tight hero-enter" style={{ "--enter-delay": "160ms" } as CSSProperties}>
                 I build the bridge between <br className="hidden md:block" />
                 data and the dashboard.
               </p>
 
-              <p className="text-muted text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 pt-2">
+              <p className="text-muted text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 pt-2 hero-enter" style={{ "--enter-delay": "160ms" } as CSSProperties}>
                 Recent Information Technology graduate from Curtin Singapore
                 with a passion for building functional software. I enjoy
                 exploring the full development lifecycle, from managing data
@@ -77,10 +79,10 @@ export function Hero() {
             </div>
 
             {/* CTA Group */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 pt-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 pt-4 hero-enter" style={{ "--enter-delay": "240ms" } as CSSProperties}>
               <a
                 href="#projects"
-                className="group w-full sm:w-auto px-8 py-4 bg-sand-100 text-canvas hover:bg-[#f5eee0] rounded-full font-bold transition-all hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2"
+                className="group w-full sm:w-auto px-8 py-4 bg-accent text-on-accent hover:bg-accent-hover rounded-full font-bold transition-all hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2"
               >
                 View Projects
                 <svg
@@ -101,7 +103,7 @@ export function Hero() {
               <div className="flex items-center gap-5 border-hairline pl-0 sm:border-l sm:pl-6">
                 <a
                   href="mailto:adi.ezakiel@gmail.com"
-                  className="text-muted hover:text-sand-100 transition-colors"
+                  className="text-muted hover:text-ink-100 transition-colors"
                   aria-label="Email Adi Ezakiel"
                 >
                   <svg
@@ -121,7 +123,7 @@ export function Hero() {
                 <a
                   href="https://github.com/adiezakiel01"
                   target="_blank"
-                  className="text-muted hover:text-sand-100 transition-colors"
+                  className="text-muted hover:text-ink-100 transition-colors"
                   rel="noreferrer"
                   aria-label="GitHub profile"
                 >
@@ -137,7 +139,7 @@ export function Hero() {
                   href="https://linkedin.com/in/adi-ezakiel-izuan"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-muted hover:text-sand-100 transition-colors"
+                  className="text-muted hover:text-ink-100 transition-colors"
                   aria-label="LinkedIn"
                 >
                   <svg
@@ -153,43 +155,25 @@ export function Hero() {
           </div>
 
           {/* ── Right — ASCII portrait ───────────────────── */}
-          <div className="flex items-center justify-center order-first lg:order-2 relative w-full lg:w-1/2 mt-4 lg:mt-0 overflow-visible">
-            {/* Larger Background Glow to match the bigger ASCII */}
-            <div className="absolute inset-0 bg-sand-100/[0.05] blur-[120px] rounded-full scale-150" />
-
+          <div className="hidden dark:flex items-center justify-center order-first lg:order-2 relative w-full lg:w-1/2 mt-4 lg:mt-0 overflow-visible">
+            <div className="absolute inset-0 bg-accent/[0.06] blur-[120px] rounded-full scale-150" />
             <pre
               aria-hidden="true"
               className="relative z-10 select-none pointer-events-none animate-hologram-pulse lg:scale-125 origin-center"
               style={{
                 fontFamily: '"Courier New", Courier, monospace',
-                /* 
-         RESPONSIVE SIZE:
-         - 4.5px minimum (so it's never invisible)
-         - 1.9vw (scales with screen width)
-         - 10px maximum (big and bold on desktop)
-      */
                 fontSize: "clamp(4.5px, 1.9vw, 10px)",
-
-                // Proportions to prevent squashing
                 lineHeight: "1.25",
                 letterSpacing: "0.2px",
-
                 fontWeight: "900",
-                color: "#ddd2bd",
-
+                color: "var(--ascii-color)",
                 textShadow: `
-        0 0 5px rgba(236, 227, 210, 0.20),
-        0 0 15px rgba(236, 227, 210, 0.07)
+        0 0 5px var(--ascii-glow), 0 0 15px var(--ascii-glow)
       `,
-
                 whiteSpace: "pre",
-                opacity: 0.8,
-
-                // Smooth mask fade at the bottom
-                maskImage:
-                  "linear-gradient(to bottom, black 75%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, black 75%, transparent 100%)",
+                opacity: "var(--ascii-opacity)",
+                maskImage: "linear-gradient(to bottom, black 75%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, black 75%, transparent 100%)",
               }}
             >
               {ASCII_PORTRAIT}
@@ -197,25 +181,21 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      {/* CSS FOR THE ANIMATION */}
       <style jsx>{`
         @keyframes hologram {
           0%,
           100% {
-            opacity: 0.8;
+            opacity: var(--ascii-opacity);
             filter: brightness(1);
           }
           50% {
-            opacity: 0.9;
+            opacity: calc(var(--ascii-opacity) * 1.125);
             filter: brightness(1.2);
           }
         }
-
         .animate-hologram-pulse {
           animation: hologram 4s ease-in-out infinite;
         }
-
         @media (prefers-reduced-motion: reduce) {
           .animate-hologram-pulse {
             animation: none;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -13,11 +14,25 @@ const navLinks = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 60);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -31,7 +46,7 @@ export function Navbar() {
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
         <a
           href="#hero"
-          className="text-sm font-semibold text-sand-100 tracking-wide"
+          className="text-sm font-semibold text-ink-100 tracking-wide"
         >
           AE<span className="text-muted">.</span>
         </a>
@@ -41,7 +56,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-muted hover:text-sand-100 transition-colors"
+              className="text-sm text-muted hover:text-ink-100 transition-colors"
             >
               {link.label}
             </a>
@@ -56,8 +71,8 @@ export function Navbar() {
               window.open("mailto:adi.ezakiel@gmail.com", "_blank");
             }}
             aria-label="Email Adi Ezakiel"
-            className="text-xs px-4 py-2 rounded-lg border border-hairline-strong text-sand-100
-                       hover:bg-sand-100 hover:text-canvas hover:border-sand-100 transition-all"
+            className="text-xs px-4 py-2 rounded-lg border border-hairline-strong text-ink-100
+                       hover:bg-ink-100 hover:text-canvas hover:border-ink-100 transition-all"
             rel="noopener noreferrer"
           >
             <svg
@@ -77,13 +92,15 @@ export function Navbar() {
             {/*Say Hi!*/}
           </a>
 
+          <ThemeToggle />
+
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="sm:hidden p-2 -mr-2 text-sand-300 hover:text-sand-100 transition-colors"
+            className="sm:hidden p-2 -mr-2 text-ink-300 hover:text-ink-100 transition-colors"
           >
             <svg
               className="w-6 h-6"
@@ -123,13 +140,14 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="text-sm text-sand-300 hover:text-sand-100 transition-colors"
+              className="text-sm text-ink-300 hover:text-ink-100 transition-colors"
             >
               {link.label}
             </a>
           ))}
         </div>
       </div>
+      <div aria-hidden="true" className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-accent motion-reduce:hidden" style={{ transform: `scaleX(${progress})` }} />
     </nav>
   );
 }

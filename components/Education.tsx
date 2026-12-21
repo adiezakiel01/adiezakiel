@@ -1,5 +1,3 @@
-"use client";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import Image from "next/image";
 
 const education = [
@@ -20,28 +18,22 @@ const education = [
 ];
 
 export function Education() {
-  const headingRef = useScrollReveal();
-  const eduRef1 = useScrollReveal(100);
-  const eduRef2 = useScrollReveal(200);
-
-  const refs = [eduRef1, eduRef2];
 
   return (
     <section id="education" className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
-        <div ref={headingRef} className="reveal">
+        <div>
           <p className="text-muted text-xs font-semibold tracking-widest uppercase mb-2">
             Education
           </p>
-          <h2 className="text-3xl font-bold text-sand-100 mb-10">Background</h2>
+          <h2 className="text-3xl font-bold text-ink-100 mb-10">Background</h2>
         </div>
 
         <div className="space-y-4">
-          {education.map((item, index) => (
+          {education.map((item) => (
             <div
               key={item.degree}
-              ref={refs[index]}
-              className="reveal rounded-2xl border border-hairline bg-surface-1 p-6"
+              className="rounded-2xl border border-hairline bg-surface-1 p-6"
             >
               <div className="flex items-start gap-4">
                 <div
@@ -57,10 +49,10 @@ export function Education() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-sand-100 font-semibold mb-0.5">
+                  <h3 className="text-ink-100 font-semibold mb-0.5">
                     {item.degree}
                   </h3>
-                  <p className="text-sand-300 text-sm mb-2">
+                  <p className="text-ink-300 text-sm mb-2">
                     {item.institution}
                   </p>
                   <p className="text-muted text-xs leading-relaxed">
