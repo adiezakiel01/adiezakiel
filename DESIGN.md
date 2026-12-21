@@ -1,38 +1,39 @@
 # DESIGN.md
 
-Portfolio design system. Warm-dark charcoal + sand, with a single cobalt accent reserved for project demo links.
+Portfolio design system. Light-first warm cream ("L-B") with a coffee-inspired dark espresso theme. The navbar coffee-bean toggle switches themes; light is the default. Tokens are CSS variables in `app/globals.css` (`:root` = light, `.dark` = dark); `tailwind.config.ts` maps token names to those variables — use token classes, not raw hex.
 
 ## Colors
 
-Tokens live in `tailwind.config.ts`; use the token classes, not raw hex, except where noted.
+Tokens are CSS variables in `app/globals.css`; `tailwind.config.ts` maps them to utility classes — use the token classes, not raw hex, except where noted.
 
-| Token | Hex | Use |
-| --- | --- | --- |
-| `canvas` | `#171512` | Page background (`body`), hero, navbar band, footer, scrollbar track |
-| `surface-1` | `#1e1b17` | Cards (skills, education, project cards) |
-| `surface-2` | `#25211b` | Nested/secondary surfaces (code button, tags, logo tiles, private badge, project preview) |
-| `hover` | `#2c2720` | Hover surface for neutral controls |
-| `sand-100` | `#ece3d2` | Primary text, headings, navbar brand, hero name |
-| `sand-300` | `#c9bda6` | Secondary text (hero subtitle, project tags, institutions) |
-| `muted` | `#b3a892` | Body copy, eyebrow labels, hints |
-| `subtle` | `#8f8574` | Tertiary labels (skill categories, section index) |
-| `faint` | `#6f6759` | Decoration only; not for text |
-| `sage` | `#98d472` | Status: completed / available |
-| `ochre` | `#e0b15f` | Status: in progress |
-| `accent` | `#4166f2` | Visit (demo) button only |
-| `accent-hover` | `#3355e6` | Visit hover |
+| Token | Light (`:root`) | Dark (`.dark`) | Use |
+| --- | --- | --- | --- |
+| `canvas` | `#f4ecd9` | `#130e0a` | Page background (`body`), hero, navbar band, footer, scrollbar track |
+| `surface-1` | `#f3efe2` | `#1e1812` | Cards (skills, education, project cards) |
+| `surface-2` | `#eae2cb` | `#2f2721` | Nested/secondary surfaces (code button, tags, logo tiles, private badge, project preview) |
+| `hover` | `#ddd0b2` | `#3d332b` | Hover surface for neutral controls |
+| `ink-100` | `#54432c` | `#e6d7bc` | Primary text, headings, navbar brand, hero name |
+| `ink-300` | `#6e5a41` | `#c4b294` | Secondary text/UI (hero subtitle, navbar links, theme toggle, institutions) |
+| `muted` | `#7d6f5a` | `#a08b6f` | Body copy, eyebrow labels, hints |
+| `subtle` | `#9a8a70` | `#7d6f5c` | Tertiary labels (skill categories, section index) |
+| `faint` | `#bcb096` | `#55483a` | Decoration only; not for text |
+| `sage` | `#5d7d4a` | `#8fa876` | Status: completed / available |
+| `ochre` | `#a06a14` | `#c9a04e` | Status: in progress |
+| `accent` | `#8a6a35` | `#c08a5e` | Visit (demo) button only |
+| `accent-hover` | `#71552a` | `#a5744e` | Visit hover |
+| `on-accent` | `#fff8ea` | `#221603` | Text on accent surfaces |
 
-Borders: `border-hairline` = `rgba(236,227,210,0.10)`, `border-hairline-strong` = `rgba(236,227,210,0.18)`.
+Borders: `border-hairline` = `rgba(43,33,24,0.14)` light / `rgba(168,151,127,0.14)` dark; `border-hairline-strong` = `rgba(43,33,24,0.26)` / `rgba(168,151,127,0.28)`.
 
-Contrast (approx. on `canvas`): `sand-100` 14.3:1, `sand-300` 9.8:1, `muted` 7.75:1, `subtle` 6.0:1. Keep body/label text at `muted` or lighter; `faint` is decorative.
+Theme rule: no stored preference = light. A pre-paint script in `<head>` (`app/layout.tsx`) adds `.dark` only when `localStorage theme === "dark"` (and removes it otherwise), so first load never flashes dark. Keying text off `faint` in either theme is not allowed.
 
-Accent rule: `#4166f2` is used by exactly one element, the project "Visit" link. Everything else is monochrome. Accent button: `bg-[#4166f2] text-white ring-1 ring-inset ring-white/15`, hover `bg-[#3355e6]`, focus ring `#ece3d2` with `ring-offset-[#171512]`. The "Code" button and all tags stay neutral (`surface-2` / `hairline-strong`).
+Accent rule: `accent` is used by exactly one element, the project "Visit" link (`bg-accent text-on-accent`, hover `bg-accent-hover`). Everything else is neutral ink/surface tones. The "Code" button and all tags stay neutral (`surface-2` / `hairline-strong`).
 
 ## Typography
 
 - `Inter` via `next/font/google`, `latin` subset.
-- Body: `bg-canvas text-sand-100 antialiased`.
-- Headings: bold, `text-sand-100`; body copy `text-muted`; hero subtitle `text-sand-300`.
+- Body: `bg-canvas text-ink-100 antialiased`.
+- Headings: bold, `text-ink-100`; body copy `text-muted`; hero subtitle `text-ink-300`.
 
 ## Spacing & Layout
 
@@ -42,15 +43,16 @@ Accent rule: `#4166f2` is used by exactly one element, the project "Visit" link.
 
 ## Motion & Accessibility
 
-- Scroll-reveal (`.reveal`) is gated behind `@media (scripting: enabled)`; `prefers-reduced-motion` and print show content immediately.
-- Hero hologram pulse is disabled under `prefers-reduced-motion`.
-- Project progress trace is static (no animation beyond width transition) and the in-progress dot uses `motion-reduce:animate-none`.
-- Global `:focus-visible`: 2px `#ece3d2` ring, 2px offset. Selection: `rgba(236,227,210,0.22)` background on `#ece3d2` text.
+- Hero entrance uses `.hero-enter` (fade-up, `--enter-delay` stagger); disabled under `prefers-reduced-motion`. Scroll reveals are disabled.
+- Hero hologram pulse is disabled under `prefers-reduced-motion`. Its keyframes animate `opacity: var(--ascii-opacity)` (x1.125 mid-pulse), which is `0` in light and `0.8` in dark — the ASCII portrait is dark-theme only.
+- Project in-progress dot uses `motion-reduce:animate-none`.
+- Global `:focus-visible`: 2px `var(--ink-100)` outline, 2px offset. Selection: `var(--selection)` wash on `ink-100` text.
 - External links opened with `target="_blank"` carry `rel="noreferrer"`.
 
 ## Key UI Patterns
 
-- Warm dark theme. Allowed effects: the hero's single warm radial (`rgba(236,227,210,0.06)`), the hero portrait glow (`bg-sand-100/[0.05]`), and the project cover scrim (`from-canvas/85 via-canvas/40`). No cool gradients; no purple/navy surfaces.
-- Hero: static SSR name, role eyebrow, `aria-hidden` ASCII portrait. Portrait above the name on mobile, right column from `lg`.
-- Projects: horizontal snap-scroll cards with `aspect-[16/10]` covers, persistent bottom actions, a sand progress trace, and a "Private client work" badge for projects without public links. Only projects with a demo get the cobalt Visit button.
+- Light-first theme with dark toggle. Allowed effects: the hero's warm radial glow (`var(--hero-glow)`), dither/grain texture utilities, and the project cover scrim (`from-canvas/85 via-canvas/40`). No cool gradients; no purple/navy surfaces.
+- Theme toggle: coffee-bean icon in the navbar (`components/ThemeToggle.tsx`). Light mode shows a dark-brown bean (`#54432c`) matching the ink words; dark mode shows a dark-roast bean (`#4a2e1b` fill, copper `#c08a5e` stroke, cream crease). Choice persists in `localStorage theme`.
+- Hero: static SSR name, role eyebrow, `aria-hidden` ASCII portrait (dark theme only — container is `hidden dark:flex`). Portrait above the name on mobile, right column from `lg`.
+- Projects: accordion list (one project expanded at a time) with flush rectangular screenshot previews, tags, Visit/Code actions, and a "Private client work" badge for projects without public links. Only projects with a demo get the accent Visit button.
 - Fixed navbar with a `sm:hidden` hamburger and smooth scrolling.

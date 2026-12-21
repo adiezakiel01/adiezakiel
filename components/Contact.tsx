@@ -1,7 +1,3 @@
-"use client";
-
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-
 const links = [
   {
     label: "adi.ezakiel@gmail.com",
@@ -50,25 +46,19 @@ const links = [
 ];
 
 export function Contact() {
-  const headingRef = useScrollReveal();
-  const contentRef = useScrollReveal(100);
-
   return (
     <section id="contact" className="py-24 px-6">
       <div className="max-w-4xl mx-auto text-center">
-        <div ref={headingRef} className="reveal">
+        <div>
           <p className="text-muted text-xs font-semibold tracking-widest uppercase mb-2">
             Contact
           </p>
-          <h2 className="text-3xl font-bold text-sand-100 mb-10">
+          <h2 className="text-3xl font-bold text-ink-100 mb-10">
             Let&apos;s work together
           </h2>
         </div>
 
-        <div
-          ref={contentRef}
-          className="reveal flex flex-wrap gap-4 justify-center"
-        >
+        <div className="flex flex-wrap gap-4 justify-center">
           {links.map((link) => (
             <a
               key={link.label}
@@ -78,8 +68,8 @@ export function Contact() {
               className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm
                             font-medium transition-all hover:-translate-y-0.5 ${
                               link.primary
-                                ? "bg-sand-100 hover:bg-[#f5eee0] text-canvas"
-                                : "border border-hairline-strong hover:border-sand-100/50 text-sand-100 hover:bg-hover"
+                                ? "bg-accent hover:bg-accent-hover text-on-accent"
+                                : "border border-hairline-strong hover:border-ink-100/50 text-ink-100"
                             }`}
             >
               {link.icon}
